@@ -12,8 +12,9 @@ The four files originally uploaded to [this GitHub repository](https://github.co
 - `vercel.json`: copies the three app files to Vercel's static output directory
 - `docs/BRD.md`, `docs/PRD.md`, `docs/TRD.md`: business, product, and technical requirements
 - `docs/MVP_OPTIONS.md`: three scope choices
-- `docs/CODEX_WORK_LOG.md`: accessible Codex task history
 - `docs/DEMO.md`: presentation runbook and acceptance checks
+
+The Codex task inventory is retained in the local workspace and is not part of the public repository.
 
 ## Local verification
 
