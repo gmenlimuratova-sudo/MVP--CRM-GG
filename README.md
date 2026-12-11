@@ -1,38 +1,20 @@
-# BiDiBi Sales CRM
+# BiDiBi Sales CRM · 2026-12-14 demo
 
-점프업 클래스 2026 · 12월 14일 시연용 MVP
+This is a presentation-safe, single-browser sales CRM for fictional B2B skincare opportunities. Open `index.html` directly or run `python -m http.server 8090` from this directory. No account, server, external code, or environment variable is needed.
 
-BiDiBi의 스킨케어 B2B 거래처를 대상으로 첫 문의부터 샘플 검토, 견적 협의, 거래 확정까지 추적하는 영업 도구입니다. 범용 CRM을 그대로 복제하지 않고, 거래마다 “다음에 누구에게 무엇을 언제 물어볼지” 바로 보이도록 만들었습니다.
+The dashboard, pipeline, account list, follow-up queue, deal editor, search, filters, JSON export/import, and demo reset work in the browser. Records persist in local storage on that device. **Do not enter real customer information**: the demo has no login, access control, shared database, backup, or audit log.
 
-## 실행 / 배포
+The four files originally uploaded to [this GitHub repository](https://github.com/gmenlimuratova-sudo/MVP--CRM-GG) were reviewed on 2026-12-12. This is a presentation-ready continuation of that single-browser MVP. The original application remains in `legacy/original-index.html` for reference. This repository is public, so only fictional data belongs here.
 
-- 오프라인: Edge/Chrome에서 `index.html`을 여세요. 설치·인터넷·로그인이 필요하지 않습니다. 일부 브라우저가 로컬 파일 저장을 차단하면, 변경사항은 열린 탭에서만 유지되며 안내가 표시됩니다.
-- 로컬 서버: `python3 -m http.server 8090` 이후 `http://localhost:8090/`.
-- GitHub / Vercel: `index.html`, `vercel.json`, `README.md`, `.gitignore`를 새 비공개 저장소의 루트에 올리고, 별도 Vercel 프로젝트로 Import하세요. Framework는 Other입니다. `vercel.json`이 HTML만 `dist`에 복사합니다. 환경 변수나 Supabase 연결은 없습니다. 유료 플랜이나 기존 프로젝트 설정을 변경할 필요는 없습니다. [Vercel 빌드 설정 문서](https://vercel.com/docs/builds/configure-a-build)
-- 배포 링크는 배포 보호 설정에 따라 열람 범위가 달라집니다. 비공개 저장소나 검색 노출 제한만으로 데모 페이지 접근이 차단되지는 않습니다. 링크를 공유하기 전 시연 장치에서 접근을 확인하세요.
+## Files
 
-## 지금 작동하는 것
+- `index.html`, `style.css`, `app.js`: static application
+- `vercel.json`: copies the three app files to Vercel's static output directory
+- `docs/BRD.md`, `docs/PRD.md`, `docs/TRD.md`: business, product, and technical requirements
+- `docs/MVP_OPTIONS.md`: three scope choices
+- `docs/CODEX_WORK_LOG.md`: accessible Codex task history
+- `docs/DEMO.md`: presentation runbook and acceptance checks
 
-- 영업 대시보드: 진행 중 기회 건수, 예상 거래금액, 샘플 검토 건수, 오늘까지의 미완료 업무.
-- 파이프라인: 다섯 단계의 보드, 거래처/담당자/기회 검색, 단계 필터.
-- 거래처: 영업 기회에 기록한 거래처와 담당자를 자동으로 묶어 표시.
-- 영업 기회 생성·수정·삭제: 담당자, 금액, 단계, 다음 업무, 마감일, 메모.
-- 후속 업무: 기회별로 기록한 다음 업무 완료/다시 열기.
-- 이 브라우저 안의 저장 및 데모 초기화.
+## Local verification
 
-## 범위와 한계
-
-화면의 이름, 숫자, 샘플·견적·거래 기록은 전부 가상이며 실제 고객이나 성과가 아닙니다. 금액은 예측값이며 매출·VAT 합계나 정식 견적서가 아닙니다. 제품과 샘플 관련 내용도 시연 예시입니다. 기록은 저장 가능한 브라우저에만 보관되며 사용자 로그인, 서버, 장치 간 동기화, 팀 권한, 견적서/PDF 발행, 메일 발송, 자동 알림은 없습니다. 실제 고객 이름·연락처 같은 개인정보나 회사의 비공개 자료는 입력하지 마세요. 멀티유저 전환은 로그인/조직 접근제어, 공유 DB, 변경 기록, 백업 및 데이터 보존 규칙이 필요합니다.
-
-## 소스
-
-외부 앱 코드, CDN, 런타임 의존성 없이 작성한 HTML/CSS/JavaScript입니다. BiDiBi 심볼과 브랜드 색을 사용했습니다. 이름이 지정된 글꼴이 장치에 없으면 시스템 한글 글꼴을 사용합니다. 재배포 또는 브랜드 변경은 BiDiBi의 사용 범위에 맞추세요.
-
-## 90초 한국어 시연
-
-1. **문제 (0–15초)**: “유통사와 샘플을 논의하다 보면 마지막으로 연락한 날짜와 다음 약속이 여러 메시지에 흩어집니다. BiDiBi는 영업 기회 하나에 거래 단계와 다음 행동을 함께 기록합니다.”
-2. **개요 (15–30초)**: “진행 중 기회, 예상 거래금액, 샘플 검토, 오늘까지 할 일을 한 화면에 모았습니다. 화면에 보이는 고객과 금액은 시연용입니다.”
-3. **단계 이동 (30–60초)**: 파이프라인 → 검색창에 ‘온유’ → ‘Acnefri 샘플 테스트’ 카드 → ‘영업 단계’를 ‘견적 협의’로 선택 → 다음 업무에 ‘첫 주문 수량과 견적 조건 확인’ 입력 → 마감일을 선택 → 저장. “샘플 검토가 끝나고 견적을 논의하는 순간, 카드와 다음 행동이 함께 바뀝니다.”
-4. **마무리 (60–90초)**: ‘후속 업무’를 열어 저장한 업무를 확인하고 완료 체크. “지금은 이 브라우저에서 검증하는 MVP입니다. 다음 단계는 진짜 고객 데이터를 받기 전에 팀 로그인과 권한을 추가하고, 파일럿 팀에서 후속 연락 누락과 문의부터 견적까지 걸리는 시간을 측정하는 것입니다.”
-
-시연 시작 전 ‘데모 초기화’를 실행해 기본 데이터를 복원하세요. 인터넷이 불안정하면 다운로드한 HTML로 같은 흐름을 실행할 수 있습니다.
+`node --check app.js` checks JavaScript syntax. Use a browser to confirm the flow in `docs/DEMO.md` and persistence after reload. This app intentionally has no package dependencies.
