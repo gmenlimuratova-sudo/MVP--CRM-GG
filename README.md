@@ -4,7 +4,7 @@ This is a presentation-safe, single-browser sales CRM for fictional B2B skincare
 
 The dashboard, pipeline, account list, follow-up queue, deal editor, search, filters, JSON export/import, and demo reset work in the browser. Records persist in local storage on that device. **Do not enter real customer information**: the demo has no login, access control, shared database, backup, or audit log.
 
-The four files originally uploaded to [this GitHub repository](https://github.com/gmenlimuratova-sudo/MVP--CRM-GG) were reviewed on 2026-12-12. This is a presentation-ready continuation of that single-browser MVP. The original application remains in `legacy/original-index.html` for reference. This repository is public, so only fictional data belongs here.
+The four files originally uploaded to [this GitHub repository](https://github.com/gmenlimuratova-sudo/MVP--CRM-GG) were reviewed on 2026-12-12. This folder is the single source for the presentation MVP and its Vercel deployment. This repository is public, so only fictional data belongs here.
 
 ## Files
 
@@ -14,7 +14,7 @@ The four files originally uploaded to [this GitHub repository](https://github.co
 - `docs/MVP_OPTIONS.md`: three scope choices
 - `docs/DEMO.md`: presentation runbook and acceptance checks
 
-The Codex task inventory is retained in the local workspace and is not part of the public repository.
+The Codex task inventory is retained outside this repository in the local workspace as `Codex work history.md`.
 
 ## Local verification
 

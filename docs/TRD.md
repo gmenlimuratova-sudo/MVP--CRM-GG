@@ -12,7 +12,7 @@ The browser key is `bidibi.crm.demo.v1`. Only an array of validated deals is acc
 
 ## Runtime and deployment
 
-No build step or network dependency. `index.html` loads same-origin `style.css` and `app.js`. Vercel Framework Preset should be **Other** and Root Directory should be the repository root when these files are uploaded there. If deployed as a subdirectory of a larger project, set Root Directory to `crm-mvp`. Keep the static CRM separate from the existing Next.js commerce application; its payment and customer systems have a different risk profile.
+The app has no package dependencies or runtime network dependency. `index.html` loads same-origin `style.css` and `app.js`. The repository root is the single deployment folder. Vercel Framework Preset should be **Other**, with Root Directory set to the repository root; `vercel.json` copies the three app files into `dist` during deployment. Keep the static CRM separate from the existing Next.js commerce application; its payment and customer systems have a different risk profile.
 
 ## Quality gates
 
