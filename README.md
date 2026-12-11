@@ -16,6 +16,8 @@ The four files originally uploaded to [this GitHub repository](https://github.co
 
 The Codex task inventory is retained outside this repository in the local workspace as `Codex work history.md`.
 
+A separate authenticated CRM application is being built in [`platform/`](platform/README.md). It includes manual inquiry capture for customers who contact staff personally. See [`docs/PRODUCTION_PLAN.md`](docs/PRODUCTION_PLAN.md) for deployment gates and channel integration limits. The root files remain the presentation demo.
+
 ## Local verification
 
 `node --check app.js` checks JavaScript syntax. Use a browser to confirm the flow in `docs/DEMO.md` and persistence after reload. This app intentionally has no package dependencies.

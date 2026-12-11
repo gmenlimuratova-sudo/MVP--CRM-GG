@@ -1,5 +1,7 @@
 dist/
 .vercel/
 node_modules/
+.next/
+*.tsbuildinfo
 .env*
 *.log
