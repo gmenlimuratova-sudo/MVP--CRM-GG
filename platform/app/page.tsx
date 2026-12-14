@@ -44,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
   return <div className="workspace"><aside className="sidebar">
     <div className="brand">B<span>BiDiBi CRM</span></div>
     <p className="sidebar-label">PRIVATE WORKSPACE</p>
-    <nav><a href="#overview">개요</a><a href="#inquiries">문의 접수</a><a href="#accounts">거래처</a><a href="#deals">영업 기회</a><a href="#tasks">후속 업무</a><a href="#inbox">고객 접점</a>{inventoryAllowed === true && <a href="/inventory">재고 입고</a>}</nav>
+    <nav><a href="#overview">개요</a><a href="#inquiries">문의 접수</a><a href="#accounts">거래처</a><a href="#deals">영업 기회</a><a href="#tasks">후속 업무</a><a href="#inbox">고객 접점</a><a href="/erp">매출 목표</a>{inventoryAllowed === true && <a href="/inventory">재고 입고</a>}</nav>
     <p className="sidebar-foot">CRM 전용 데이터베이스<br />결제 정보와 분리</p>
   </aside><main className="main"><header className="topbar">
     <div><small>점프업 클래스 2026 / CRM</small><strong>{orgResult.data?.name ?? 'CRM 조직'}</strong></div>

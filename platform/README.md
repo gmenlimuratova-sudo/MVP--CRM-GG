@@ -11,8 +11,18 @@ This directory contains the authenticated CRM under development. The repository 
 - Guarded WhatsApp and Telegram **message** webhooks; each accepted event becomes an inquiry without storing message bodies
 - A dedicated CRM Supabase project; no commerce payment tables or keys in this app
 - Protected **재고 입고** page: explicit worker authorization, Telegram one-time code, session-bound 10-minute access, inventory RLS, append-only receiving records, and audit events
+- ERP monthly sales planner: product prices, monthly revenue targets, required and additional units, and manual sold-unit entries. Product cost is kept in a separate CEO-only table and is never queried for staff.
 
 Browser voice calling, number onboarding, provider accounts, staff invitations, and a live deployment are not configured. Telegram Bot API messaging does not supply a general voice-call inbox.
+
+## Activate ERP sales planning
+
+1. Apply `supabase/migrations/20261214000200_erp_sales_planning.sql` after the core and inventory migrations in the dedicated CRM project. This adds the `ceo` membership role. Assign that role to the CEO's Auth user only after the real account is created; no email or contact is hardcoded.
+2. The CEO adds products, selling prices, and monthly targets at `/erp`. Staff can record confirmed sold units. For a KRW target and KRW product, required units are the ceiling of target revenue divided by unit selling price. Additional units use the remaining target after recorded estimated revenue. These entries are planning estimates, not payment or settled sales records.
+3. The CEO alone can enter and read product cost. Cost has its own table with CEO-only RLS; staff queries and the monthly summary do not join it. Verify this with a real staff account before production use.
+4. When the company opens its corporate account, the CEO selects its one partner bank and official HTTPS rate source. This stores bank metadata only. A reviewed server-side connector for that bank must then fetch, normalize, verify, and store exact-date rates from its official source. No connector is active yet. Foreign-currency planning and sales entries fail closed when that day's rate is absent; no manual or guessed rate is substituted.
+
+The bank's published rate type and quote units must be defined when its connector is built. Use one consistent official rate basis for the organization, preserve the source and fetch time, and verify any bank API terms and credentials. Do not expose provider credentials to the browser.
 
 ## Activate inventory receiving
 
