@@ -20,6 +20,8 @@ The Codex task inventory is retained outside this repository in the local worksp
 
 A separate authenticated CRM application is being built in [`platform/`](platform/README.md). It includes manual inquiry capture for customers who contact staff personally. See [`docs/PRODUCTION_PLAN.md`](docs/PRODUCTION_PLAN.md) for deployment gates and channel integration limits. The root files remain the presentation demo.
 
+The authenticated platform now includes a protected **재고 입고** page in code. It needs the dedicated CRM database, approved employee accounts and private Telegram chat IDs, and server-side secrets before activation. It is deliberately absent from the public browser-only demo because that demo cannot secure staff-only inventory records.
+
 ## Local verification
 
 `node --check app.js` and `node --check i18n.js` check JavaScript syntax. Use a browser to confirm the flow in `docs/DEMO.md` and persistence after reload. This app intentionally has no package dependencies.

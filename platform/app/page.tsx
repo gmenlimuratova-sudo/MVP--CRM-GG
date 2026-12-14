@@ -18,6 +18,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
   const membership = memberships?.[0]
   if (!membership) return <main className="setup"><h1>CRM 접근 대기</h1><p>관리자가 이 계정을 CRM 조직에 초대해야 합니다.</p><form action={signOut}><button>로그아웃</button></form></main>
   const orgId = membership.organization_id as string
+  const { data: inventoryAllowed } = await supabase.rpc('crm_inventory_authorized', { p_organization_id: orgId })
   const [orgResult, accountsResult, contactsResult, dealsResult, tasksResult, inquiriesResult, interactionsResult] = await Promise.all([
     supabase.from('crm_organizations').select('name').eq('id', orgId).single(),
     supabase.from('crm_accounts').select('id,name').eq('organization_id', orgId).order('name').limit(100),
@@ -43,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ i
   return <div className="workspace"><aside className="sidebar">
     <div className="brand">B<span>BiDiBi CRM</span></div>
     <p className="sidebar-label">PRIVATE WORKSPACE</p>
-    <nav><a href="#overview">개요</a><a href="#inquiries">문의 접수</a><a href="#accounts">거래처</a><a href="#deals">영업 기회</a><a href="#tasks">후속 업무</a><a href="#inbox">고객 접점</a></nav>
+    <nav><a href="#overview">개요</a><a href="#inquiries">문의 접수</a><a href="#accounts">거래처</a><a href="#deals">영업 기회</a><a href="#tasks">후속 업무</a><a href="#inbox">고객 접점</a>{inventoryAllowed === true && <a href="/inventory">재고 입고</a>}</nav>
     <p className="sidebar-foot">CRM 전용 데이터베이스<br />결제 정보와 분리</p>
   </aside><main className="main"><header className="topbar">
     <div><small>점프업 클래스 2026 / CRM</small><strong>{orgResult.data?.name ?? 'CRM 조직'}</strong></div>

@@ -10,8 +10,31 @@ This directory contains the authenticated CRM under development. The repository 
 - Paginated inquiry history and audit records
 - Guarded WhatsApp and Telegram **message** webhooks; each accepted event becomes an inquiry without storing message bodies
 - A dedicated CRM Supabase project; no commerce payment tables or keys in this app
+- Protected **재고 입고** page: explicit worker authorization, Telegram one-time code, session-bound 10-minute access, inventory RLS, append-only receiving records, and audit events
 
 Browser voice calling, number onboarding, provider accounts, staff invitations, and a live deployment are not configured. Telegram Bot API messaging does not supply a general voice-call inbox.
+
+## Activate inventory receiving
+
+1. Apply `supabase/migrations/20261214000100_inventory_receiving.sql` **after** the core migration, in the dedicated CRM project only. This inventory module stores item and incoming quantity records; it does not use commerce payment data or calculate available stock after outgoing shipments.
+2. Create a company Telegram bot with BotFather. A worker must open a **private** chat and press Start; bots cannot initiate a conversation from a phone number. Set `CRM_INVENTORY_TELEGRAM_BOT_TOKEN` in the CRM server environment only. Generate `CRM_INVENTORY_OTP_SECRET` as a random secret of at least 32 characters; do not commit either value.
+3. Create the worker's Supabase Auth account and CRM organization membership first. An administrator must verify the worker's identity and private Telegram chat ID out of band. Then grant access in the CRM project SQL editor (replace the three sample values):
+
+   ```sql
+   insert into public.crm_inventory_authorizations
+     (organization_id, user_id, telegram_chat_id, granted_by)
+   values (
+     'REPLACE_ORGANIZATION_UUID'::uuid,
+     'REPLACE_WORKER_AUTH_UUID'::uuid,
+     REPLACE_POSITIVE_PRIVATE_CHAT_ID,
+     'REPLACE_ADMIN_AUTH_UUID'::uuid
+   );
+   ```
+
+4. Sign in as that worker, open `/inventory`, request the 8-digit code, and enter it within five minutes. Only the approved private chat receives the message. A correct code can be used once, with at most five failed attempts and a one-minute send cooldown. The same Supabase session can read and append inventory for ten minutes. RLS also checks current authorization on every query, so removing the authorization row revokes access immediately.
+5. Test a staff user without authorization and an authorized worker before/after code verification. Neither should see inventory rows until permitted. Check the admin audit log for item and receipt inserts.
+
+The bot token and approved worker chat IDs are not configured in this repository, so no Telegram message is sent by a checkout alone. Do not enable this page on the public static presentation demo: local browser storage cannot enforce employee-only access.
 
 ## Set up the dedicated CRM database
 
