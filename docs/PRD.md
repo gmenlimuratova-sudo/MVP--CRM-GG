@@ -23,14 +23,17 @@
 | P-07 | Persistence | A valid edit survives reload in the same browser; malformed stored data falls back safely to demo records |
 | P-08 | Demo reset | Requires an explicit in-app confirmation and restores fictional seed records |
 | P-09 | Export/import | JSON export supports a presentation backup; import validates schema and replaces current demo records only after confirmation |
+| P-10 | Monthly sales report | Filter Won deals by date won; show count, estimated value, average, and owner breakdown; export CSV or print PDF |
+| P-11 | Buyer delivery update | Record buyer-reported receipt, customs issue, missing parcel, reported theft, or other issue with message, date, channel, reference, and follow-up |
+| P-12 | Languages | Every application-owned label, action, status, validation message, and demo record is available in Korean, English, and Russian; language choice persists locally |
 
 ## Interaction and content
 
-Korean is the primary interface language. The screen must label fictional data as demo data. Empty lists explain what action is available. Desktop board must remain usable on mobile with horizontal scrolling. Keyboard focus must be visible; buttons and form fields need text labels.
+Korean is the default interface language. English and Russian are selectable. User-entered free text is retained as entered and is not machine translated. The screen must label fictional data as demo data. Empty lists explain what action is available. Desktop board must remain usable on mobile with horizontal scrolling. Keyboard focus must be visible; buttons and form fields need text labels.
 
 ## Exclusions for this release
 
-No login, team sync, live customer contact details, messaging, NAVER WORKS connection, quotes/PDF, payment, AI automation, or claim of production readiness. Those items require a shared backend and explicit data handling design.
+No login, team sync, live customer contact details, automatic message ingestion, NAVER WORKS connection, quotes/PDF, payment, AI automation, or claim of production readiness. Those items require a shared backend and explicit data handling design. The report's estimated deal value is not actual revenue, invoiced value, or payment data. Buyer delivery statuses are unverified buyer statements.
 
 ## Next release candidates
 

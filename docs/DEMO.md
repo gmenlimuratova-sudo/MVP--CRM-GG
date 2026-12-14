@@ -2,7 +2,7 @@
 
 ## Before presenting
 
-Open the deployed URL or `index.html` locally. Click **데모 초기화** and confirm. Check that the dashboard shows fictional records. Keep a local copy of all three application files as an offline fallback. Use browser zoom around 100% and a laptop width wide enough for the pipeline board.
+Open the deployed URL or `index.html` locally. Click **데모 초기화** and confirm. Check that the dashboard shows fictional records. Keep a local copy of all five application files as an offline fallback. Use browser zoom around 100% and a laptop width wide enough for the pipeline board.
 
 ## 90 second script
 
@@ -21,4 +21,7 @@ Open the deployed URL or `index.html` locally. Click **데모 초기화** and co
 - [ ] Export produces JSON; import restores the demo after confirmation.
 - [ ] Demo reset restores original fictional records.
 - [ ] Mobile view can reach all five pipeline stages.
+- [ ] Switch between Korean, English and Russian; check every view and dialog.
+- [ ] Open the Won sample deal, verify its date won and the December monthly report; download the CSV.
+- [ ] Open a buyer update on the pipeline; review customs and reported theft, and save a follow-up.
 - [ ] The live URL and local fallback both load before the meeting.

@@ -30,6 +30,9 @@ Founder/presenter owns the decision and demo. Sales staff will be pilot users. A
 | BR-06 | Reset to fictional demo records | Must | Reset action |
 | BR-07 | Share data among authorized staff | Later | Pilot release |
 | BR-08 | Link consultations, orders and messages | Later | Integration release |
+| BR-09 | Review won opportunity value by month and owner | Must | Monthly CRM report and CSV |
+| BR-10 | Track buyer-reported delivery outcomes and problems with follow-up | Must | Buyer update on pipeline cards |
+| BR-11 | Present every interface function in Korean, English, and Russian | Must | Language switcher across all views and dialogs |
 
 ## 5. Success criteria
 
@@ -37,7 +40,7 @@ For the presentation: complete the scripted create/edit/complete flow without an
 
 ## 6. Boundaries and assumptions
 
-All displayed companies, people, amounts and activity are fictional. Amounts are estimated opportunity values, not booked revenue. The demo does not authorize storage of real customer contact information. A team CRM needs identity, role permissions, tenant isolation, database backup, audit history, retention and consent decisions before live use.
+All displayed companies, people, amounts and activity are fictional. Amounts are estimated opportunity values, not booked revenue, invoiced sums, or payment data. Buyer delivery reports record what the buyer says and do not verify a carrier event. The demo does not authorize storage of real customer contact information. A team CRM needs identity, role permissions, tenant isolation, database backup, audit history, retention and consent decisions before live use.
 
 ## 7. Risks and decisions
 

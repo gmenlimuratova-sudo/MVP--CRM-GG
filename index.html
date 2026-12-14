@@ -4,50 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17243b">
-  <meta name="description" content="BiDiBi B2B 영업 CRM 시연용 MVP">
+  <meta name="description" content="BiDiBi B2B sales CRM presentation MVP">
   <title>BiDiBi Sales CRM · Demo</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./enhancements.css">
+  <script src="./i18n.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
   <div class="shell">
-    <aside class="sidebar" aria-label="주 메뉴">
-      <div class="brand"><div class="brand-mark">B</div><div><strong>BiDiBi</strong><span>SALES WORKSPACE</span></div></div>
-      <div class="space-label">WORKSPACE <span class="demo-pill">DEMO</span></div>
-      <nav class="nav" aria-label="화면 선택">
-        <button type="button" class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span> 개요</button>
-        <button type="button" class="nav-item" data-view="pipeline"><span class="nav-icon">▥</span> 파이프라인</button>
-        <button type="button" class="nav-item" data-view="accounts"><span class="nav-icon">▣</span> 거래처</button>
-        <button type="button" class="nav-item" data-view="tasks"><span class="nav-icon">✓</span> 후속 업무 <span id="nav-task-count" class="nav-count">0</span></button>
+    <aside class="sidebar" id="sidebar" aria-label="Main menu">
+      <div class="brand"><div class="brand-mark">B</div><div><strong>BiDiBi</strong><span data-i18n="brandTag">영업 워크스페이스</span></div></div>
+      <div class="space-label"><span data-i18n="workspace">작업 공간</span><span class="demo-pill" data-i18n="demo">데모</span></div>
+      <nav class="nav" id="main-nav" aria-label="Views">
+        <button type="button" class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span><span data-i18n="navDashboard">개요</span></button>
+        <button type="button" class="nav-item" data-view="pipeline"><span class="nav-icon">▥</span><span data-i18n="navPipeline">파이프라인</span></button>
+        <button type="button" class="nav-item" data-view="accounts"><span class="nav-icon">▣</span><span data-i18n="navAccounts">거래처</span></button>
+        <button type="button" class="nav-item" data-view="tasks"><span class="nav-icon">✓</span><span data-i18n="navTasks">후속 업무</span><span id="nav-task-count" class="nav-count">0</span></button>
+        <button type="button" class="nav-item" data-view="reports"><span class="nav-icon">▤</span><span data-i18n="navReports">월간 영업 보고서</span></button>
       </nav>
-      <div class="sidebar-bottom"><p>점프업 클래스 2026</p><small>2026.12.14 시연용 · 가상 데이터</small></div>
+      <div class="sidebar-bottom"><p data-i18n="presentationName">점프업 클래스 2026</p><small data-i18n="sidebarFoot">2026.12.14 시연용 · 가상 데이터</small></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div class="breadcrumb">BiDiBi <span>/</span> Sales CRM <span>/</span> <strong id="crumb-view">개요</strong></div><div class="top-actions"><span class="status-dot"></span><span>브라우저 저장</span><div class="avatar" aria-label="시연 사용자">B</div></div></header>
+      <header class="topbar"><div class="breadcrumb">BiDiBi <span>/</span> <span data-i18n="salesCrmName">영업 CRM</span> <span>/</span> <strong id="crumb-view">개요</strong></div><div class="top-actions"><label class="language-control"><span data-i18n="language">언어</span><select id="language-select" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ru">Русский</option></select></label><span class="status-dot"></span><span data-i18n="savedLocal">브라우저 저장</span><div class="avatar" aria-label="Demo user">B</div></div></header>
       <div class="content">
-        <div class="page-head"><div><div class="eyebrow">B2B SALES OPERATIONS</div><h1 id="page-title">영업 현황</h1><p id="page-description">기회와 다음 행동을 한눈에 확인하세요.</p></div><button type="button" class="primary" id="new-deal">＋ 새 영업 기회</button></div>
+        <div class="page-head"><div><div class="eyebrow" data-i18n="salesOps">B2B 영업 관리</div><h1 id="page-title">영업 현황</h1><p id="page-description">기회와 다음 행동을 한눈에 확인하세요.</p></div><button type="button" class="primary" id="new-deal" data-i18n="newDeal">＋ 새 영업 기회</button></div>
         <div id="storage-notice" class="notice" hidden></div>
         <div id="view-content"></div>
-        <footer class="footer"><span>BiDiBi Sales CRM · Presentation MVP</span><span>모든 거래처·인물·금액은 시연용 가상 데이터입니다.</span></footer>
+        <footer class="footer"><span data-i18n="footerLeft">BiDiBi 영업 CRM · 발표용 MVP</span><span data-i18n="footerRight">모든 거래처·인물·금액은 시연용 가상 데이터입니다.</span></footer>
       </div>
     </main>
   </div>
   <dialog id="deal-dialog" aria-labelledby="dialog-title">
     <form id="deal-form" method="dialog" novalidate>
-      <div class="dialog-head"><div><div class="eyebrow">OPPORTUNITY</div><h2 id="dialog-title">영업 기회</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="닫기">×</button></div>
+      <div class="dialog-head"><div><div class="eyebrow" data-i18n="opportunityEyebrow">영업 기회</div><h2 id="dialog-title">영업 기회</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close" data-i18n-aria="close">×</button></div>
       <div class="form-grid">
-        <label class="wide">기회 이름 <span>*</span><input name="title" maxlength="90" required placeholder="예: 샘플 테스트 후 첫 주문"></label>
-        <label>거래처 <span>*</span><input name="company" maxlength="80" required placeholder="회사 이름"></label>
-        <label>담당자 <input name="contact" maxlength="80" placeholder="가상 담당자 이름"></label>
-        <label>내부 담당 <span>*</span><input name="owner" maxlength="80" required placeholder="내부 담당자"></label>
-        <label>예상 거래금액 (원) <input name="amountKRW" type="number" min="0" max="100000000000" step="1000" value="0"></label>
-        <label>영업 단계 <select name="stage"><option value="inquiry">첫 문의</option><option value="sample">샘플 검토</option><option value="quote">견적 협의</option><option value="won">거래 확정</option><option value="lost">종료</option></select></label>
-        <label>다음 행동 마감일 <input name="dueDate" type="date"></label>
-        <label class="wide">다음 행동 <input name="nextAction" maxlength="160" placeholder="예: 샘플 피드백 확인"></label>
-        <label class="wide">메모 <textarea name="notes" rows="3" maxlength="1000" placeholder="시연에 필요한 메모만 입력"></textarea></label>
+        <label class="wide"><span data-i18n="formTitle">기회 이름</span> <span>*</span><input name="title" maxlength="90" required data-i18n-placeholder="formTitlePlaceholder" placeholder="예: 샘플 테스트 후 첫 주문"></label>
+        <label><span data-i18n="formCompany">거래처</span> <span>*</span><input name="company" maxlength="80" required data-i18n-placeholder="formCompanyPlaceholder" placeholder="회사 이름"></label>
+        <label><span data-i18n="formContact">담당자</span><input name="contact" maxlength="80" data-i18n-placeholder="formContactPlaceholder" placeholder="가상 담당자 이름"></label>
+        <label><span data-i18n="formOwner">내부 담당</span> <span>*</span><input name="owner" maxlength="80" required data-i18n-placeholder="formOwnerPlaceholder" placeholder="내부 담당자"></label>
+        <label><span data-i18n="formAmount">예상 거래금액 (원)</span><input name="amountKRW" type="number" min="0" max="100000000000" step="1000" value="0"></label>
+        <label><span data-i18n="formStage">영업 단계</span><select name="stage"><option value="inquiry" data-i18n="stageInquiry">첫 문의</option><option value="sample" data-i18n="stageSample">샘플 검토</option><option value="quote" data-i18n="stageQuote">견적 협의</option><option value="won" data-i18n="stageWon">거래 확정</option><option value="lost" data-i18n="stageLost">종료</option></select></label>
+        <label><span data-i18n="formDueDate">다음 행동 마감일</span><input name="dueDate" type="date"></label>
+        <label id="won-date-wrap" hidden><span data-i18n="formWonDate">거래 확정일</span> <span>*</span><input name="closedDate" type="date"><small data-i18n="formWonDateHint">월간 보고서에 포함하려면 확정일이 필요합니다.</small></label>
+        <label class="wide"><span data-i18n="formNextAction">다음 행동</span><input name="nextAction" maxlength="160" data-i18n-placeholder="formNextActionPlaceholder" placeholder="예: 샘플 피드백 확인"></label>
+        <label class="wide"><span data-i18n="formNotes">메모</span><textarea name="notes" rows="3" maxlength="1000" data-i18n-placeholder="formNotesPlaceholder" placeholder="시연에 필요한 메모만 입력"></textarea></label>
       </div>
       <p id="form-error" class="form-error" role="alert" hidden></p>
-      <div class="dialog-actions"><button type="button" id="delete-deal" class="danger-quiet">삭제</button><div><button type="button" class="secondary" id="cancel-dialog">취소</button><button type="submit" class="primary">저장하기</button></div></div>
+      <div class="dialog-actions"><button type="button" id="delete-deal" class="danger-quiet" data-i18n="delete">삭제</button><div><button type="button" class="secondary" id="cancel-dialog" data-i18n="cancel">취소</button><button type="submit" class="primary" data-i18n="save">저장하기</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="buyer-dialog" aria-labelledby="buyer-dialog-title">
+    <form id="buyer-form" method="dialog" novalidate>
+      <div class="dialog-head"><div><div class="eyebrow" data-i18n="buyerReport">구매자 배송 보고</div><h2 id="buyer-dialog-title" data-i18n="buyerReportTitle">구매자 배송 보고</h2><p id="buyer-deal-name" class="buyer-deal-name"></p></div><button type="button" class="icon-button" id="close-buyer-dialog" data-i18n-aria="close" aria-label="닫기">×</button></div>
+      <div class="form-grid">
+        <label><span data-i18n="buyerStatusFilter">구매자 배송 상태</span> <span>*</span><select name="buyerStatus" required><option value="none" data-i18n="buyerNone">보고 없음</option><option value="received" data-i18n="buyerReceived">수령 확인</option><option value="customs" data-i18n="buyerCustoms">통관 문제</option><option value="missing" data-i18n="buyerMissing">배송 중 분실</option><option value="theft" data-i18n="buyerTheft">도난 신고</option><option value="other" data-i18n="buyerOther">기타 문제</option></select></label>
+        <label><span data-i18n="buyerReportedAt">보고받은 날짜</span> <span>*</span><input name="buyerReportedAt" type="date" required></label>
+        <label><span data-i18n="buyerChannel">접수 채널</span><select name="buyerChannel"><option value="personal" data-i18n="buyerChannelPersonal">직원 개인 계정 / 전화</option><option value="whatsapp" data-i18n="buyerChannelWhatsApp">WhatsApp</option><option value="telegram" data-i18n="buyerChannelTelegram">Telegram</option><option value="email" data-i18n="buyerChannelEmail">이메일</option><option value="other" data-i18n="buyerChannelOther">기타</option></select></label>
+        <label><span data-i18n="buyerReference">배송 / 주문 참조번호</span><input name="buyerReference" maxlength="80" data-i18n-placeholder="buyerReferencePlaceholder" placeholder="선택 사항"></label>
+        <label class="wide"><span data-i18n="buyerMessage">구매자 메시지 / 요약</span> <span>*</span><textarea name="buyerMessage" rows="4" maxlength="1000" required data-i18n-placeholder="buyerMessagePlaceholder" placeholder="구매자가 전한 내용을 가상 데이터로 기록하세요"></textarea></label>
+        <label class="wide"><span data-i18n="buyerFollowup">다음 조치</span><input name="buyerFollowup" maxlength="160" data-i18n-placeholder="buyerFollowupPlaceholder" placeholder="예: 통관 서류 확인 후 구매자에게 연락"></label>
+        <label><span data-i18n="buyerFollowupDue">다음 조치 마감일</span><input name="buyerFollowupDue" type="date"></label>
+      </div>
+      <p class="buyer-caveat" data-i18n="buyerUnverified">구매자의 진술을 기록한 상태이며, 배송사 확인 결과가 아닙니다.</p>
+      <p id="buyer-form-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="clear-buyer-report" class="danger-quiet" data-i18n="buyerClear">보고 삭제</button><div><button type="button" class="secondary" id="cancel-buyer-dialog" data-i18n="cancel">취소</button><button type="submit" class="primary" data-i18n="buyerSave">보고 저장</button></div></div>
     </form>
   </dialog>
   <input id="import-file" type="file" accept=".json,application/json" hidden>
